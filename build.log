@@ -1,0 +1,39 @@
+Setting top to                           : /home/runner/work/pebble-todo/pebble-todo 
+Setting out to                           : /home/runner/work/pebble-todo/pebble-todo/build 
+Checking for program 'webpack'           : /home/runner/.local/share/pebble-sdk/SDKs/current/node_modules/.bin/webpack 
+Found Pebble SDK for emery in:           : /home/runner/.local/share/pebble-sdk/SDKs/current/sdk-core/pebble/emery 
+Checking for program 'gcc, cc'           : /home/runner/.local/share/pebble-sdk/SDKs/4.44/toolchain/arm-none-eabi/bin/arm-none-eabi-gcc 
+Checking for program 'ar'                : /home/runner/.local/share/pebble-sdk/SDKs/4.44/toolchain/arm-none-eabi/bin/arm-none-eabi-ar 
+'configure' finished successfully (0.027s)
+Waf: Entering directory `/home/runner/work/pebble-todo/pebble-todo/build'
+[1/3] Creating message_key_json:  -> build/js/message_keys.json
+[2/3] Creating message_key_definitions:  -> build/src/message_keys.auto.c
+[3/3] Creating message_key_header:  -> build/include/message_keys.auto.h
+[ 4/17] Compiling emery | reso: resources/images/menu_icon.png -> build/emery/resources/images/menu_icon.png.MENU_ICON.reso
+[ 5/17] Creating emery | /home/runner/work/pebble-todo/pebble-todo/build/emery/appinfo.auto.c:  -> build/emery/appinfo.auto.c
+[ 6/17] Compiling emery | subst: ../../../.local/share/pebble-sdk/SDKs/current/sdk-core/pebble/common/pebble_app.ld.template -> build/emery/pebble_app.ld.auto
+[ 7/17] Compiling emery | c: build/src/message_keys.auto.c -> build/src/message_keys.auto.c.9.o
+[ 8/17] Creating emery | /home/runner/work/pebble-todo/pebble-todo/build/appinfo.json:  -> build/appinfo.json
+[ 9/17] Compiling emery | resource_ball: build/emery/resources/images/menu_icon.png.MENU_ICON.reso -> build/emery/system_resources.resball
+[10/17] Compiling emery | generate_resource_id_definitions: build/emery/system_resources.resball -> build/emery/src/resource_ids.auto.c
+[11/17] Compiling emery | generate_pbpack: build/emery/system_resources.resball -> build/emery/app_resources.pbpack
+[12/17] Compiling emery | generate_resource_id_header: build/emery/system_resources.resball -> build/emery/src/resource_ids.auto.h
+[13/17] Compiling emery | c: build/emery/src/resource_ids.auto.c -> build/emery/src/resource_ids.auto.c.9.o
+[14/17] Compiling emery | c: src/c/main.c -> build/src/c/main.c.9.o
+[15/17] Compiling emery | c: build/emery/appinfo.auto.c -> build/emery/appinfo.auto.c.9.o
+[16/17] Linking emery | cprogram: build/src/c/main.c.9.o build/emery/appinfo.auto.c.9.o build/emery/src/resource_ids.auto.c.9.o build/src/message_keys.auto.c.9.o -> build/emery/pebble-app.elf
+/home/runner/.local/share/pebble-sdk/SDKs/4.44/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/bin/ld: warning: /home/runner/work/pebble-todo/pebble-todo/build/emery/pebble-app.elf has a LOAD segment with RWX permissions
+
+[17/17] Processing emery | memory_usage_report: build/emery/pebble-app.elf build/emery/app_resources.pbpack
+-------------------------------------------------------
+EMERY APP MEMORY USAGE
+Total size of resources:        4330 bytes / 256.0KB
+Total footprint in RAM:         23506 bytes / 128.0KB
+Free RAM available (heap):      107566 bytes
+------------------------------------------------------- 
+[18/21] Compiling emery | /home/runner/work/pebble-todo/pebble-todo/build/emery/pebble-app.raw.bin: build/emery/pebble-app.elf -> build/emery/pebble-app.raw.bin
+[19/21] Processing merge_js: src/pkjs/config.example.js src/pkjs/config.js src/pkjs/index.js -> build/pebble-js-app.js build/pebble-js-app.js.map
+[20/21] Processing emery | inject-metadata: build/emery/pebble-app.raw.bin build/emery/pebble-app.elf build/emery/app_resources.pbpack -> build/emery/pebble-app.bin
+[21/21] Compiling app_bundle: build/appinfo.json -> build/pebble-todo.pbw
+Waf: Leaving directory `/home/runner/work/pebble-todo/pebble-todo/build'
+'build' finished successfully (0.591s)
