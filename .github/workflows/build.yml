@@ -1,6 +1,6 @@
 # 시계 앱 빌드 + 에뮬레이터 화면 찍기 (GitHub의 클라우드 컴퓨터에서 실행)
 # - 만들어진 .pbw는 PC 주소·비밀번호가 비어 있는 공용 버전이다. PC의 make-pbw 스크립트가 개인용으로 채운다.
-# - 에뮬레이터 화면은 ci-shots 브랜치에 올린다.
+# - 에뮬레이터 화면과 공용 .pbw는 ci-shots 브랜치에 올린다 (PC 스크립트가 여기서 받아 감).
 name: watch-build
 on:
   push:
@@ -36,6 +36,7 @@ jobs:
         run: |
           mkdir -p shots
           cp build.log shots/
+          cp build/*.pbw shots/
           export DISPLAY=:99
           Xvfb :99 -screen 0 1024x768x24 & sleep 2
           (pebble install --emulator emery --logs build/*.pbw > shots/emulator.log 2>&1 &)

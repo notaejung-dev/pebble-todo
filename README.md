@@ -4,7 +4,7 @@ Pebble Time 2(emery)에서 말로 할 일을 추가하고, 구글 캘린더와 �
 "내일 오후 2시에 금오공대 산학관 503호 방문"이라고 말하면 목록에 추가되고 구글 캘린더(기본 캘린더)에도 등록된다.
 
 ## 구조
-시계 마이크 → 폰(Pebble 앱 안 PebbleKit JS) → Tailscale → 집 PC 중계 서버("AI" 앱과 같은 서버)
+시계 마이크 → 폰(Pebble 앱 안 PebbleKit JS) → Tailscale → 집 PC 중계 서버("AI" 앱과 같은 서버, 코드는 [pebble-ai/pc-server](https://github.com/notaejung-dev/pebble-ai/tree/main/pc-server))
 → Soniox(음성 인식) → 제미나이 3.5 Flash(제목·날짜·시간·장소 나누기) → 구글 캘린더
 
 ## 버튼
