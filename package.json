@@ -1,0 +1,59 @@
+{
+  "name": "pebble-todo",
+  "author": "TAEJUNG NOH",
+  "version": "1.0.0",
+  "keywords": [
+    "pebble-app"
+  ],
+  "private": true,
+  "dependencies": {},
+  "pebble": {
+    "displayName": "할 일",
+    "uuid": "305ec5b5-a81e-4536-9988-00091a5303f5",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "emery"
+    ],
+    "watchapp": {
+      "watchface": false
+    },
+    "messageKeys": [
+      "CMD",
+      "REQID",
+      "STATUS",
+      "IDX",
+      "TOTAL",
+      "ITEMID",
+      "TITLE",
+      "WHEN",
+      "DONE",
+      "WAIT",
+      "INCAL",
+      "ERRMSG",
+      "TEXT"
+    ],
+    "resources": {
+      "media": [
+        {
+          "name": "MENU_ICON",
+          "type": "bitmap",
+          "file": "images/menu_icon.png",
+          "menuIcon": true
+        }
+      ]
+    },
+    "manifestVersion": 2,
+    "usesPermissions": [
+      "WatchMicrophone",
+      {
+        "name": "Internet",
+        "parameters": {
+          "domains": [
+            "YOUR-PC.YOUR-TAILNET.ts.net"
+          ]
+        }
+      }
+    ]
+  }
+}

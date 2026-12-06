@@ -1,0 +1,5 @@
+# 빌드 결과물
+build/
+# PC 주소·비밀번호가 들어가는 설정 파일 (config.example.js를 복사해서 만듦)
+src/pkjs/config.js
+node_modules/
