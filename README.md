@@ -1,3 +1,45 @@
+# To-Do (할 일) — Pebble Time 2 watchapp
+
+Add to-do items by voice on your Pebble Time 2, kept in sync with Google Calendar.
+Say "Visit room 503 tomorrow at 2 PM" and the item is added to the list and to your default Google Calendar.
+
+> 한국어 설명은 [아래](#할-일--pebble-time-2-워치앱)에 있습니다.
+
+## How it works
+Watch microphone → phone (PebbleKit JS inside the Pebble app) → Tailscale → relay server on your home PC (the same server as the [AI app](https://github.com/notaejung-dev/pebble-ai), code in [`pebble-ai/pc-server`](https://github.com/notaejung-dev/pebble-ai/tree/main/pc-server)) → Soniox (speech-to-text) → Gemini 3.5 Flash (splits the title, date, time and place) → Google Calendar
+
+## Requirements
+- Pebble Time 2 (`emery` platform)
+- The relay server from [pebble-ai](https://github.com/notaejung-dev/pebble-ai) running on a PC that stays on
+- [Tailscale](https://tailscale.com/) on both the phone and the PC
+- Your own Soniox and Gemini API keys, and a Google account for Calendar
+
+## Features
+- Mark an item done and its calendar event gets a ✅ in front of the title
+- Items without a date stay only in the list. A date without a time becomes an all-day event; with a time, a 1-hour event.
+- If the PC can't be reached, items are saved on the phone and sent again later. Words like "tomorrow" are based on when you spoke, not when the PC received it.
+
+## Build
+```
+cp src/pkjs/config.example.js src/pkjs/config.js   # same values as the AI app
+pebble build
+pebble install --emulator emery
+```
+Also set the Internet permission domain in `package.json` to your PC's address.
+
+## Buttons
+- Select (short): start listening on "+ 말해서 추가" (add by voice), or toggle done on an item
+- Select (long): item menu (delete; also deletes the calendar event)
+- Up / Down: move · Back: back / cancel
+
+## Status
+A personal project built for my own setup (Korean speech by default). Issues and pull requests are welcome.
+
+## License
+MIT — see [LICENSE](LICENSE).
+
+---
+
 # 할 일 — Pebble Time 2 워치앱
 
 Pebble Time 2(emery)에서 말로 할 일을 추가하고, 구글 캘린더와 함께 관리하는 앱.
